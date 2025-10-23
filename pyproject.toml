@@ -1,0 +1,30 @@
+[project]
+name = "python-examples"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "asyncpg>=0.29.0",
+    "psycopg2-binary>=2.9.0",
+    "pydantic[email,timezone]>=2.11.7",
+    "pytest>=8.3.3",
+    "python-dotenv>=1.0.0",
+    "sqlalchemy>2.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["src"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = ["-v", "--tb=short", "-s"]
+asyncio_mode = "auto"
+
+[dependency-groups]
+dev = [
+    "sqlacodegen>=3.0.0",
+]
+test = [
+    "pytest-asyncio>=1.2.0",
+]
